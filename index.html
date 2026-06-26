@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>💌 A little question for you…</title>
-  <meta name="description" content="Someone has a question for you 💕" />
+  <title>A question for you</title>
+  <meta name="description" content="Someone has something to ask you." />
 
-  <meta property="og:title" content="💌 Someone has a question for you…" />
-  <meta property="og:description" content="Open it. I promise it's worth it 💕" />
+  <meta property="og:title" content="A question for you…" />
+  <meta property="og:description" content="Open it. I promise it's worth it." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❦</text></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -21,87 +21,114 @@
 
   <main class="stage" id="stage">
     <section class="card builder" id="builder" hidden>
-      <div class="badge">💌 Create your invitation</div>
-      <h1 class="title">Make something she <span class="grad">can't say no</span> to</h1>
-      <p class="subtitle">Fill this in, get a magic link, and send it to the one you like. 💕</p>
+      <div class="badge">An invitation, made by you</div>
+      <h1 class="title">Ask, beautifully.</h1>
+      <p class="subtitle">Compose a few words, receive a private link, and send it to the one you mean it for.</p>
 
       <form id="builderForm" class="form" autocomplete="off">
         <label>
           <span>Your name</span>
-          <input type="text" id="fromName" placeholder="e.g. Aarav" maxlength="40" />
+          <input type="text" id="fromName" placeholder="Aarav" maxlength="40" />
         </label>
         <label>
           <span>Their name</span>
-          <input type="text" id="toName" placeholder="e.g. Aisha" maxlength="40" required />
+          <input type="text" id="toName" placeholder="Aisha" maxlength="40" required />
         </label>
         <label>
-          <span>The big question</span>
+          <span>The question</span>
           <input type="text" id="question" placeholder="Will you go out with me?" maxlength="120" />
         </label>
         <label>
-          <span>A sweet little message <em>(optional)</em></span>
-          <textarea id="message" rows="3" placeholder="Every time I see you, my day gets better…" maxlength="280"></textarea>
+          <span>A few words <em>— optional</em></span>
+          <textarea id="message" rows="3" placeholder="Every time I see you, the day turns a little softer…" maxlength="280"></textarea>
         </label>
 
-        <button type="submit" class="btn btn-primary">Generate my link ✨</button>
+        <button type="submit" class="btn btn-primary">Create the link</button>
       </form>
 
       <div class="result" id="result" hidden>
-        <p class="result-label">Here's your magic link — copy it and send it to them 💝</p>
+        <p class="result-label">Your private link — copy it and send it on.</p>
         <div class="link-row">
           <input type="text" id="linkOutput" readonly />
           <button class="btn btn-copy" id="copyBtn" type="button">Copy</button>
         </div>
         <div class="result-actions">
-          <a class="btn btn-ghost" id="previewBtn" target="_blank" rel="noopener">👀 Preview it</a>
-          <button class="btn btn-ghost" id="editBtn" type="button">✏️ Edit</button>
+          <a class="btn btn-ghost" id="previewBtn" target="_blank" rel="noopener">Preview</a>
+          <button class="btn btn-ghost" id="editBtn" type="button">Edit</button>
         </div>
       </div>
     </section>
 
     <section class="card screen" id="screenEnvelope" hidden>
-      <p class="greet" id="greetLine">Hey, <span id="greetName">you</span> 👋</p>
-      <p class="tiny">Someone left you something…</p>
+      <p class="greet">For <span id="greetName">you</span></p>
+      <p class="tiny">Someone left you something.</p>
       <button class="envelope" id="envelope" aria-label="Open the letter">
         <div class="env-flap"></div>
         <div class="env-body"></div>
-        <div class="env-heart">💌</div>
+        <div class="env-seal">❦</div>
       </button>
       <p class="hint">tap to open</p>
     </section>
 
     <section class="card screen" id="screenMessage" hidden>
-      <div class="quote-mark">“</div>
+      <div class="rule"></div>
       <p class="message" id="messageText"></p>
       <p class="sign" id="signLine"></p>
-      <button class="btn btn-primary" id="toQuestionBtn">Okay, I'm listening… 🙈</button>
+      <button class="btn btn-primary" id="toQuestionBtn">Go on…</button>
     </section>
 
     <section class="card screen question-screen" id="screenQuestion" hidden>
-      <div class="big-emoji" id="bigEmoji">🥺</div>
+      <p class="eyebrow" id="bigEmoji">So,</p>
       <h2 class="question" id="questionText">Will you go out with me?</h2>
       <div class="choices" id="choices">
-        <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+        <button class="btn btn-yes" id="yesBtn">Yes</button>
         <button class="btn btn-no" id="noBtn">No</button>
       </div>
     </section>
 
     <section class="card screen celebrate" id="screenYes" hidden>
-      <div class="big-emoji bounce">🎉</div>
-      <h2 class="title">Yaaay! <span id="yayName"></span> said <span class="grad">YES!</span></h2>
-      <p class="subtitle" id="yesMessage">You just made someone the happiest person alive 💞</p>
-      <div class="kiss">😘💐</div>
-      <button class="btn btn-ghost" id="replayBtn" type="button">↺ Replay</button>
+      <p class="eyebrow">at last</p>
+      <h2 class="title"><span id="yayName"></span> said <span class="grad">yes</span>.</h2>
+      <p class="subtitle" id="yesMessage">You've just made someone very happy.</p>
+      <div class="seal-big">❦</div>
+      <button class="btn btn-primary" id="toDateBtn" type="button">Now — when?</button>
+      <button class="btn btn-ghost" id="replayBtn" type="button">Replay</button>
+    </section>
+
+    <section class="card screen" id="screenDate" hidden>
+      <p class="eyebrow">choose a moment</p>
+      <h2 class="title">When shall it be?</h2>
+      <p class="subtitle">Pick the day and time that feels right.</p>
+      <div class="date-fields">
+        <label>
+          <span>Day</span>
+          <input type="date" id="dateInput" />
+        </label>
+        <label>
+          <span>Time</span>
+          <input type="time" id="timeInput" value="19:00" />
+        </label>
+      </div>
+      <button class="btn btn-primary" id="confirmDateBtn" type="button">Make it official</button>
+    </section>
+
+    <section class="card screen" id="screenDone" hidden>
+      <p class="eyebrow">it's settled</p>
+      <h2 class="title">It's a date.</h2>
+      <p class="when" id="whenText"></p>
+      <div class="rule"></div>
+      <a class="btn btn-primary" id="gcalBtn" target="_blank" rel="noopener">Add to calendar</a>
+      <button class="btn btn-ghost" id="replayBtn2" type="button">Replay</button>
     </section>
   </main>
 
   <footer class="foot">
-    <span id="footText">made with 💕</span>
+    <span id="footText">made with care</span>
     <a id="makeOwn" href="?" hidden>· make your own</a>
   </footer>
 
   <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

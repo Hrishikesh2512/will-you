@@ -13,17 +13,17 @@
     } catch (e) { return null; }
   };
 
-  (function hearts() {
+  (function glyphs() {
     const wrap = $("hearts");
-    const glyphs = ["💖", "💕", "💗", "💞", "💓", "🌸", "✨", "💘"];
-    const N = 18;
+    const set = ["♡", "❦", "✦"];
+    const N = 14;
     for (let i = 0; i < N; i++) {
       const s = document.createElement("span");
-      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      s.textContent = set[Math.floor(Math.random() * set.length)];
       s.style.left = Math.random() * 100 + "vw";
-      s.style.fontSize = 14 + Math.random() * 26 + "px";
-      s.style.animationDuration = 7 + Math.random() * 9 + "s";
-      s.style.animationDelay = -Math.random() * 16 + "s";
+      s.style.fontSize = 12 + Math.random() * 14 + "px";
+      s.style.animationDuration = 11 + Math.random() * 10 + "s";
+      s.style.animationDelay = -Math.random() * 20 + "s";
       wrap.appendChild(s);
     }
   })();
@@ -48,7 +48,6 @@
 
   function runBuilder() {
     show("builder");
-    $("footText").textContent = "made with 💕 — your message stays in the link, nothing is stored";
 
     const form = $("builderForm");
     const result = $("result");
@@ -78,7 +77,7 @@
         inp.select(); document.execCommand("copy");
       }
       const btn = $("copyBtn");
-      btn.textContent = "Copied! ✓";
+      btn.textContent = "Copied";
       setTimeout(() => (btn.textContent = "Copy"), 1800);
     });
 
@@ -93,43 +92,45 @@
     const from = (d.from || "").slice(0, 40);
     const question = (d.q || "Will you go out with me?").slice(0, 140);
     const message =
-      (d.m || "From the moment I met you, you've been on my mind. So I built a whole little world just to ask you something…").slice(0, 320);
+      (d.m || "From the moment we met, you've stayed on my mind. So I made this small place, just to ask you something.").slice(0, 320);
 
     $("makeOwn").hidden = false;
 
     show("screenEnvelope");
     $("greetName").textContent = name;
     $("messageText").textContent = message;
-    $("signLine").textContent = from ? "— " + from + " 💌" : "";
+    $("signLine").textContent = from ? "— " + from : "";
     $("questionText").textContent = question;
     $("yayName").textContent = name;
     $("yesMessage").textContent = from
-      ? `You just made ${from} the happiest person alive 💞`
-      : "You just made someone the happiest person alive 💞";
+      ? "You've just made " + from + " very happy."
+      : "You've just made someone very happy.";
 
     const env = $("envelope");
     env.addEventListener("click", () => {
       env.classList.add("open");
-      setTimeout(() => show("screenMessage"), 850);
+      setTimeout(() => show("screenMessage"), 820);
     });
 
     $("toQuestionBtn").addEventListener("click", () => show("screenQuestion"));
-
     setupQuestion();
+    setupDate(name, from);
 
-    $("replayBtn").addEventListener("click", () => {
+    const replay = () => {
       $("envelope").classList.remove("open");
       resetNoBtn();
       show("screenEnvelope");
-    });
+    };
+    $("replayBtn").addEventListener("click", replay);
+    $("replayBtn2").addEventListener("click", replay);
   }
 
   const noTexts = [
-    "No", "Are you sure?", "Really sure?", "Think again! 🙈",
-    "Last chance…", "Surely not?", "You might regret this!",
-    "Give it another thought 🥺", "Please? 🥹", "Pretty please?",
-    "Don't be so cold ❄️", "My heart can't take it 💔",
-    "I'll be sad forever 😭", "Is that final??", "Okay fine… jk no 😤",
+    "No", "Are you certain?", "Truly?", "Reconsider?",
+    "Is that final?", "Take a moment…", "You may regret this",
+    "A second thought?", "Please?", "One more chance?",
+    "My heart, though…", "Surely not.", "Won't you?",
+    "Last chance.", "…is that a yes?",
   ];
   let noIndex = 0;
   let yesScale = 1;
@@ -137,39 +138,35 @@
   function setupQuestion() {
     const yes = $("yesBtn");
     const no = $("noBtn");
+    const eyebrow = $("bigEmoji");
 
     const dodge = () => {
       noIndex++;
-      yesScale = Math.min(yesScale + 0.18, 2.6);
-      yes.style.transform = `scale(${yesScale})`;
+      yesScale = Math.min(yesScale + 0.16, 2.4);
+      yes.style.transform = "scale(" + yesScale + ")";
       yes.style.zIndex = 5;
 
-      if (noIndex < noTexts.length) {
-        no.textContent = noTexts[noIndex];
-      }
+      if (noIndex < noTexts.length) no.textContent = noTexts[noIndex];
+      eyebrow.textContent = noIndex < 4 ? "So," : "well,";
 
-      const noScale = Math.max(1 - noIndex * 0.08, 0.35);
-      no.style.transform = `scale(${noScale})`;
+      const noScale = Math.max(1 - noIndex * 0.08, 0.32);
+      no.style.transform = "scale(" + noScale + ")";
 
       if (noIndex >= noTexts.length) {
         no.style.transition = "transform .4s, opacity .4s";
         no.style.transform = "scale(0)";
         no.style.opacity = "0";
         no.style.pointerEvents = "none";
-        $("bigEmoji").textContent = "🥹";
         return;
       }
 
       const stage = $("stage").getBoundingClientRect();
       const maxX = Math.max(stage.width - 130, 40);
       const x = (Math.random() - 0.5) * maxX;
-      const y = (Math.random() - 0.5) * 80;
+      const y = (Math.random() - 0.5) * 76;
       no.style.position = "relative";
       no.style.left = x + "px";
       no.style.top = y + "px";
-
-      const faces = ["🥺", "🙏", "😣", "🥹", "😢", "😭", "🫠"];
-      $("bigEmoji").textContent = faces[noIndex % faces.length];
     };
 
     no.addEventListener("mouseenter", dodge);
@@ -189,7 +186,51 @@
     no.textContent = "No";
     no.style.cssText = "";
     yes.style.transform = "";
-    $("bigEmoji").textContent = "🥺";
+    $("bigEmoji").textContent = "So,";
+  }
+
+  function setupDate(name, from) {
+    const dateInput = $("dateInput");
+    const timeInput = $("timeInput");
+
+    const today = new Date();
+    const tomorrow = new Date(today.getTime() + 86400000);
+    const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    dateInput.min = iso(today);
+    dateInput.value = iso(tomorrow);
+
+    $("toDateBtn").addEventListener("click", () => show("screenDate"));
+
+    $("confirmDateBtn").addEventListener("click", () => {
+      if (!dateInput.value) { dateInput.focus(); return; }
+      const [y, m, dd] = dateInput.value.split("-").map(Number);
+      const [hh, mm] = (timeInput.value || "19:00").split(":").map(Number);
+      const start = new Date(y, m - 1, dd, hh, mm);
+
+      $("whenText").textContent = start.toLocaleDateString(undefined, {
+        weekday: "long", day: "numeric", month: "long", year: "numeric",
+      }) + " · " + start.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+
+      const title = from ? "A date with " + from : "Our date";
+      const details = (name ? name + " and " + (from || "someone") : "We") + " are going out. ❦";
+      $("gcalBtn").href = gcalUrl(title, details, start);
+
+      celebrate();
+      show("screenDone");
+    });
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function gcalUrl(title, details, start) {
+    const end = new Date(start.getTime() + 2 * 3600 * 1000);
+    const fmt = (d) =>
+      d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(title) +
+      "&dates=" + fmt(start) + "/" + fmt(end) +
+      "&details=" + encodeURIComponent(details);
   }
 
   function celebrate() {
@@ -200,19 +241,19 @@
     canvas.height = innerHeight * DPR;
     ctx.scale(DPR, DPR);
 
-    const colors = ["#ff4f8b", "#ff9bc4", "#c98bff", "#ffd86b", "#7be0c8", "#fff"];
+    const colors = ["#8c2f4a", "#b08642", "#efd0d3", "#6f2239", "#f7efe7"];
     const pieces = [];
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < 130; i++) {
       pieces.push({
         x: Math.random() * innerWidth,
         y: -20 - Math.random() * innerHeight,
-        r: 5 + Math.random() * 7,
+        r: 4 + Math.random() * 6,
         c: colors[(Math.random() * colors.length) | 0],
-        vx: (Math.random() - 0.5) * 3,
-        vy: 2 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: 1.8 + Math.random() * 3.4,
         rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.3,
-        shape: Math.random() < 0.35 ? "heart" : "rect",
+        vr: (Math.random() - 0.5) * 0.26,
+        heart: Math.random() < 0.4,
       });
     }
 
@@ -221,20 +262,20 @@
       frames++;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       pieces.forEach((p) => {
-        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.04;
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.035;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.fillStyle = p.c;
-        if (p.shape === "heart") {
-          ctx.font = p.r * 2 + "px serif";
-          ctx.fillText("❤", -p.r, p.r);
+        if (p.heart) {
+          ctx.font = p.r * 2.4 + "px serif";
+          ctx.fillText("❦", -p.r, p.r);
         } else {
-          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.55);
         }
         ctx.restore();
       });
-      if (frames < 320) requestAnimationFrame(frame);
+      if (frames < 300) requestAnimationFrame(frame);
       else ctx.clearRect(0, 0, innerWidth, innerHeight);
     })();
   }
