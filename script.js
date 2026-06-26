@@ -99,7 +99,7 @@
     show("screenEnvelope");
     $("greetName").textContent = name;
     $("messageText").textContent = message;
-    $("signLine").textContent = from ? "— " + from : "";
+    $("signLine").textContent = from ? "yours, " + from : "";
     $("questionText").textContent = question;
     $("yayName").textContent = name;
     $("yesMessage").textContent = from

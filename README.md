@@ -7,8 +7,8 @@ person you like. When they open it:
 1. 🌸 A soft, animated, floating-hearts world greets them by name
 2. 💌 An envelope they tap to open
 3. 💕 Your personal message reveals itself
-4. ❓ The big question — with a **Yes** and a **No** button…
-5. 😅 …except the **No** button runs away, shrinks, and begs — it can be pressed
+4. ❓ The big question, with a **Yes** and a **No** button…
+5. 😅 …except the **No** button runs away, shrinks, and begs. It can be pressed
    but never actually *chosen*. **Yes** keeps growing → 🎉 confetti celebration.
 
 No backend, no database, no tracking. Everything you type lives **inside the link
@@ -54,7 +54,7 @@ what you send.
 4. Open that URL, fill in the form, copy the generated link, and **send it to her/him**. 💝
 
 > Works exactly the same on Netlify, Vercel, Cloudflare Pages, or any static
-> host — just drop the folder in.
+> host. Just drop the folder in.
 
 ---
 
@@ -67,4 +67,4 @@ what you send.
 | Default question & fallback message | `script.js` → `runRecipient()` defaults |
 | Fonts | `<link>` in `index.html` (Google Fonts) |
 
-Enjoy — and good luck. 🍀💞
+Enjoy, and good luck. 🍀💞
