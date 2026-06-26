@@ -1,16 +1,8 @@
-/* =========================================================
-   Will You? — a little site she can't say no to 💕
-   One page, two modes:
-     • no data in URL  -> Builder (you make the link)
-     • ?d=<payload>    -> Recipient (she opens the experience)
-   ========================================================= */
-
 (function () {
   "use strict";
 
   const $ = (id) => document.getElementById(id);
 
-  /* ---------- Unicode-safe base64 (so names/emoji survive) ---------- */
   const encode = (obj) =>
     btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
       .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -21,7 +13,6 @@
     } catch (e) { return null; }
   };
 
-  /* ---------- floating hearts background ---------- */
   (function hearts() {
     const wrap = $("hearts");
     const glyphs = ["💖", "💕", "💗", "💞", "💓", "🌸", "✨", "💘"];
@@ -37,20 +28,15 @@
     }
   })();
 
-  /* ---------- tiny screen router ---------- */
   function show(id) {
     document.querySelectorAll(".card").forEach((c) => (c.hidden = true));
     const el = $(id);
     el.hidden = false;
-    // retrigger entrance animation
     el.style.animation = "none";
-    el.offsetHeight; // reflow
+    el.offsetHeight;
     el.style.animation = "";
   }
 
-  /* ===================================================================
-     MODE DETECTION
-     =================================================================== */
   const params = new URLSearchParams(location.search);
   const data = params.has("d") ? decode(params.get("d")) : null;
 
@@ -60,9 +46,6 @@
     runBuilder();
   }
 
-  /* ===================================================================
-     BUILDER MODE
-     =================================================================== */
   function runBuilder() {
     show("builder");
     $("footText").textContent = "made with 💕 — your message stays in the link, nothing is stored";
@@ -105,9 +88,6 @@
     });
   }
 
-  /* ===================================================================
-     RECIPIENT MODE
-     =================================================================== */
   function runRecipient(d) {
     const name = (d.to || "you").slice(0, 40);
     const from = (d.from || "").slice(0, 40);
@@ -115,10 +95,8 @@
     const message =
       (d.m || "From the moment I met you, you've been on my mind. So I built a whole little world just to ask you something…").slice(0, 320);
 
-    // let recipients spin up their own
     $("makeOwn").hidden = false;
 
-    // --- Step 1: envelope ---
     show("screenEnvelope");
     $("greetName").textContent = name;
     $("messageText").textContent = message;
@@ -135,13 +113,10 @@
       setTimeout(() => show("screenMessage"), 850);
     });
 
-    // --- Step 2: message -> question ---
     $("toQuestionBtn").addEventListener("click", () => show("screenQuestion"));
 
-    // --- Step 3: the question (the fun part) ---
     setupQuestion();
 
-    // --- Step 4 reached on Yes ---
     $("replayBtn").addEventListener("click", () => {
       $("envelope").classList.remove("open");
       resetNoBtn();
@@ -149,7 +124,6 @@
     });
   }
 
-  /* ---------- the dodging "No" button ---------- */
   const noTexts = [
     "No", "Are you sure?", "Really sure?", "Think again! 🙈",
     "Last chance…", "Surely not?", "You might regret this!",
@@ -163,11 +137,9 @@
   function setupQuestion() {
     const yes = $("yesBtn");
     const no = $("noBtn");
-    const choices = $("choices");
 
     const dodge = () => {
       noIndex++;
-      // grow yes, shrink no
       yesScale = Math.min(yesScale + 0.18, 2.6);
       yes.style.transform = `scale(${yesScale})`;
       yes.style.zIndex = 5;
@@ -176,11 +148,9 @@
         no.textContent = noTexts[noIndex];
       }
 
-      // shrink the No button as it loses confidence
       const noScale = Math.max(1 - noIndex * 0.08, 0.35);
       no.style.transform = `scale(${noScale})`;
 
-      // after a while it just gives up
       if (noIndex >= noTexts.length) {
         no.style.transition = "transform .4s, opacity .4s";
         no.style.transform = "scale(0)";
@@ -190,7 +160,6 @@
         return;
       }
 
-      // teleport somewhere nearby & playful
       const stage = $("stage").getBoundingClientRect();
       const maxX = Math.max(stage.width - 130, 40);
       const x = (Math.random() - 0.5) * maxX;
@@ -199,12 +168,10 @@
       no.style.left = x + "px";
       no.style.top = y + "px";
 
-      // swap the emoji for extra guilt-trip
       const faces = ["🥺", "🙏", "😣", "🥹", "😢", "😭", "🫠"];
       $("bigEmoji").textContent = faces[noIndex % faces.length];
     };
 
-    // run away on hover (desktop) and on tap/click (mobile)
     no.addEventListener("mouseenter", dodge);
     no.addEventListener("click", (e) => { e.preventDefault(); dodge(); });
     no.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
@@ -225,7 +192,6 @@
     $("bigEmoji").textContent = "🥺";
   }
 
-  /* ---------- confetti 🎉 ---------- */
   function celebrate() {
     const canvas = $("confetti");
     const ctx = canvas.getContext("2d");

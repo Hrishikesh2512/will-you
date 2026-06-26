@@ -6,7 +6,6 @@
   <title>💌 A little question for you…</title>
   <meta name="description" content="Someone has a question for you 💕" />
 
-  <!-- Social preview (so the link looks sweet when shared) -->
   <meta property="og:title" content="💌 Someone has a question for you…" />
   <meta property="og:description" content="Open it. I promise it's worth it 💕" />
   <meta property="og:type" content="website" />
@@ -18,11 +17,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Floating hearts background -->
   <div class="hearts" id="hearts" aria-hidden="true"></div>
 
   <main class="stage" id="stage">
-    <!-- ================= BUILDER MODE ================= -->
     <section class="card builder" id="builder" hidden>
       <div class="badge">💌 Create your invitation</div>
       <h1 class="title">Make something she <span class="grad">can't say no</span> to</h1>
@@ -62,8 +59,6 @@
       </div>
     </section>
 
-    <!-- ================= RECIPIENT MODE ================= -->
-    <!-- Step 1: the envelope -->
     <section class="card screen" id="screenEnvelope" hidden>
       <p class="greet" id="greetLine">Hey, <span id="greetName">you</span> 👋</p>
       <p class="tiny">Someone left you something…</p>
@@ -75,7 +70,6 @@
       <p class="hint">tap to open</p>
     </section>
 
-    <!-- Step 2: the message -->
     <section class="card screen" id="screenMessage" hidden>
       <div class="quote-mark">“</div>
       <p class="message" id="messageText"></p>
@@ -83,7 +77,6 @@
       <button class="btn btn-primary" id="toQuestionBtn">Okay, I'm listening… 🙈</button>
     </section>
 
-    <!-- Step 3: the question -->
     <section class="card screen question-screen" id="screenQuestion" hidden>
       <div class="big-emoji" id="bigEmoji">🥺</div>
       <h2 class="question" id="questionText">Will you go out with me?</h2>
@@ -93,7 +86,6 @@
       </div>
     </section>
 
-    <!-- Step 4: the celebration -->
     <section class="card screen celebrate" id="screenYes" hidden>
       <div class="big-emoji bounce">🎉</div>
       <h2 class="title">Yaaay! <span id="yayName"></span> said <span class="grad">YES!</span></h2>
@@ -103,7 +95,6 @@
     </section>
   </main>
 
-  <!-- "Made with love" footer + builder link for recipients -->
   <footer class="foot">
     <span id="footText">made with 💕</span>
     <a id="makeOwn" href="?" hidden>· make your own</a>

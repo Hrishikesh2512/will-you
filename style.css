@@ -36,7 +36,6 @@ body {
   50% { background-position: 100% 50%; }
 }
 
-/* ---------- floating hearts ---------- */
 .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .hearts span {
   position: absolute;
@@ -53,7 +52,6 @@ body {
   100% { transform: translateY(-115vh) scale(1.1) rotate(40deg); opacity: 0; }
 }
 
-/* ---------- stage + cards ---------- */
 .stage { position: relative; z-index: 2; width: 100%; max-width: 480px; }
 
 .card {
@@ -92,7 +90,6 @@ body {
   font-weight: 700;
 }
 
-/* ---------- builder form ---------- */
 .form { display: flex; flex-direction: column; gap: 14px; text-align: left; margin-top: 22px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
 .form label em { font-weight: 300; opacity: .6; font-style: normal; }
@@ -108,7 +105,6 @@ body {
   box-shadow: 0 0 0 4px rgba(255, 79, 139, 0.18);
 }
 
-/* ---------- buttons ---------- */
 .btn {
   font-family: inherit; font-weight: 600; font-size: 16px;
   border: none; border-radius: 16px; padding: 14px 22px; cursor: pointer;
@@ -127,7 +123,6 @@ body {
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.95); }
 .btn-copy { background: var(--rose); color: #fff; padding: 12px 18px; }
 
-/* ---------- result ---------- */
 .result { margin-top: 22px; }
 .result-label { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
 .link-row { display: flex; gap: 8px; }
@@ -138,7 +133,6 @@ body {
 }
 .result-actions { display: flex; gap: 10px; margin-top: 12px; justify-content: center; }
 
-/* ---------- recipient screens ---------- */
 .screen { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .greet { font-size: 26px; font-weight: 600; }
 .greet #greetName { font-family: "Dancing Script", cursive; font-size: 34px; color: var(--rose-deep); }
@@ -146,7 +140,6 @@ body {
 .hint { font-size: 13px; opacity: .6; letter-spacing: .5px; text-transform: lowercase; animation: blink 1.6s ease infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 
-/* envelope */
 .envelope {
   position: relative; width: 180px; height: 124px; border: none; background: none;
   cursor: pointer; margin: 8px 0; filter: drop-shadow(0 14px 22px rgba(180, 30, 90, 0.35));
@@ -170,12 +163,10 @@ body {
 .envelope.open .env-flap { transform: rotateX(180deg); }
 .envelope.open .env-heart { transform: translateY(-90px) scale(1.4); }
 
-/* message */
 .quote-mark { font-family: "Dancing Script", cursive; font-size: 70px; line-height: .4; color: var(--rose); opacity: .6; height: 30px; }
 .message { font-size: 20px; line-height: 1.5; font-weight: 400; padding: 0 4px; }
 .sign { font-family: "Dancing Script", cursive; font-size: 24px; color: var(--rose-deep); }
 
-/* question */
 .big-emoji { font-size: 64px; line-height: 1; }
 .big-emoji.bounce { animation: bounce 1s ease infinite; }
 @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
@@ -186,22 +177,19 @@ body {
   box-shadow: 0 10px 24px rgba(226, 46, 110, 0.45); transition: all .2s;
 }
 .btn-no {
-  background: rgba(255, 255, 255, 0.85); color: #8a6; color: var(--ink);
+  background: rgba(255, 255, 255, 0.85); color: var(--ink);
   transition: all .15s;
 }
 
-/* celebrate */
 .celebrate .kiss { font-size: 40px; animation: pulse 1.4s ease infinite; }
 @keyframes pulse { 50% { transform: scale(1.15); } }
 
-/* footer */
 .foot {
   position: fixed; bottom: 12px; left: 0; right: 0; z-index: 2;
   text-align: center; font-size: 13px; color: rgba(58, 18, 48, 0.6);
 }
 .foot a { color: var(--rose-deep); text-decoration: none; font-weight: 500; }
 
-/* confetti */
 .confetti { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
 
 @media (max-width: 420px) {
